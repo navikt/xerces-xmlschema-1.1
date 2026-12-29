@@ -23,7 +23,7 @@ jobs:
       security-events: write # push sarif to github security
     name: Security scan of ${{ github.event.repository.name }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           repository: ${{ github.event.repository.full_name }}
@@ -41,7 +41,7 @@ jobs:
         uses: navikt/eresept-actions/get-versions-and-more@main
 
       - name: Run Trivy vulnerability scanner on repository
-        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.24.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: 'fs'
           format: "sarif"
@@ -51,7 +51,7 @@ jobs:
           limit-severities-for-sarif: true
 
       - name: Upload Trivy scan results to GitHub Security tab
-        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        uses: github/codeql-action/upload-sarif@v4.39.7
         with:
           sarif_file: "trivy-results.sarif"
 
